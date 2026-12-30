@@ -1,0 +1,103 @@
+# Everything Bagtale needs on one machine: `cp .env.example .env`, then
+# `docker compose up -d --build`. Ports are published on localhost only.
+# For development, `docker compose up -d postgres redis` and `yarn dev` run the apps on the host.
+name: bagtale
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:?copy .env.example to .env}
+      POSTGRES_USER: ${DATABASE_USER:?copy .env.example to .env}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?copy .env.example to .env}
+    ports:
+      - "127.0.0.1:${DATABASE_PORT:-5432}:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  # Queue of AI calls (BullMQ needs noeviction).
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  # Optional local model behind "Gerar com IA": `docker compose --profile ai up -d`. The first start
+  # downloads it (~1 GB).
+  llm:
+    profiles: [ai]
+    image: ghcr.io/ggml-org/llama.cpp:server-b11552
+    restart: unless-stopped
+    command: ["-hf", "${LLM_MODEL:-Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M}", "--host", "0.0.0.0", "--port", "8080", "-np", "2", "-c", "8192"]
+    ports:
+      - "127.0.0.1:${LLM_PORT:-8081}:8080"
+    volumes:
+      - llm:/root/.cache/huggingface
+
+  # The API. Migrations run on every start.
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment:
+      CORS_ORIGIN: ${APP_URL:-http://localhost:5173}
+      # A shared story's link preview: the app's address and this API's.
+      APP_URL: ${APP_URL:-http://localhost:5173}
+      API_PUBLIC_URL: ${VITE_API_URL:-http://localhost:3000}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (openssl rand -base64 48)}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      REDIS_URL: redis://redis:6379
+      # Address search, from the server; falls back to the map's token.
+      MAPBOX_TOKEN: ${MAPBOX_TOKEN:-${VITE_MAPBOX_TOKEN:-}}
+      # Turns on the admin API (/internal); off when empty.
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:-}
+      ASSISTANT_DIR: /agents/story-assistant
+      LLM_URL: http://llm:8080
+      STORAGE_DRIVER: local
+      UPLOADS_DIR: /app/uploads
+      MEDIA_PUBLIC_URL: ${VITE_API_URL:-http://localhost:3000}/media
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-3000}:3000"
+    volumes:
+      - ./agents:/agents:ro
+      - uploads:/app/uploads
+
+  # The app: static files. The VITE_* values are baked in, so changing one needs a rebuild.
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+        VITE_MAPBOX_TOKEN: ${VITE_MAPBOX_TOKEN:-}
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+
+volumes:
+  postgres:
+  redis:
+  llm:
+  uploads:

@@ -1,0 +1,13 @@
+{
+  "input": {
+    "name": "Bruno",
+    "stories": [
+      { "title": "Uma semana em Lisboa", "destination": "Lisboa, Portugal", "highlight": "bondes e miradouros", "special": "o pastel de nata" },
+      { "title": "Fim de semana em Ouro Preto", "destination": "Ouro Preto", "highlight": "as igrejas barrocas", "special": "as ladeiras de pedra" }
+    ]
+  },
+  "output": {
+    "title": "Bruno pelas ladeiras do mundo",
+    "bio": "Eu viajo atrás de cidades antigas para explorar a pé. Já subi os miradouros de Lisboa e as ladeiras de pedra de Ouro Preto."
+  }
+}

@@ -1,0 +1,33 @@
+# Serves the built app (dist/) inside the container, published by compose.yml.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	root * /srv
+	# Link previews (WhatsApp, Telegram, Facebook…) don't run JavaScript: their robots get the API's
+	# page for a shared story, with its title and picture. People get the app.
+	@preview {
+		path /h/*
+		header_regexp User-Agent (?i)(whatsapp|facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|pinterest|skypeuripreview|redditbot|embedly|iframely|vkshare|bluesky|mastodon|signal|applebot)
+	}
+	handle @preview {
+		rewrite * /public/share{path}
+		reverse_proxy backend:3000
+	}
+	# The public stories and adventurers, for search engines.
+	handle /sitemap.xml {
+		rewrite * /public/sitemap.xml
+		reverse_proxy backend:3000
+	}
+	# A single-page app: every route the router knows (/h/<slug>, /historias/<id>…) is index.html.
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+	# Vite's hashed assets never change; index.html is checked every time, so a deploy shows at once.
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	@page not path /assets/* /covers/*
+	header @page Cache-Control "no-cache"
+}

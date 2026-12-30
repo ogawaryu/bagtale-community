@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#354F53" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bagtale - App</title>
+    <!-- The first thing the app asks is the session: the connection to the API starts now. -->
+    <link rel="preconnect" href="%VITE_API_URL%" crossorigin="use-credentials" />
+    <style>
+      /* The splash, shown from the first byte until React draws the first page (src/main.tsx). */
+      .splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background: #f3f1e9;
+      }
+      .splash img {
+        width: 64px;
+        height: 64px;
+        image-rendering: pixelated;
+      }
+      .splash-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .splash-dots span {
+        width: 8px;
+        height: 8px;
+        background: #354f53;
+        animation: splash-dot 0.9s steps(2, jump-none) infinite;
+      }
+      .splash-dots span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .splash-dots span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes splash-dot {
+        50% {
+          background: #e8b830;
+          transform: translateY(-6px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash-dots span {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="splash" role="status" aria-label="Bagtale">
+        <img src="/icon-192.png" alt="" />
+        <div class="splash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

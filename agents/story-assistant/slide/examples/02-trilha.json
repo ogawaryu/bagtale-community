@@ -1,0 +1,19 @@
+{
+  "input": {
+    "trip": {
+      "destination": "Lisboa e arredores, Portugal",
+      "highlight": "explorar a cidade a pé e subir até Sintra",
+      "special": "as ladeiras, a comida e os mirantes"
+    },
+    "title": "O mirante",
+    "place": "Sintra",
+    "answers": {
+      "experience": "subi a pé até o Palácio da Pena no meio da neblina",
+      "special": "a neblina se abriu bem quando cheguei ao topo"
+    },
+    "previous": "Três horas de atraso e cheguei a Lisboa já de noite. A recompensa foi uma bifana quente no Bairro Alto, entre ladeiras iluminadas."
+  },
+  "output": {
+    "text": "Encarei a subida até o Palácio da Pena no meio da neblina. Quando cheguei ao topo, ela se abriu de repente, como se o castelo me esperasse."
+  }
+}

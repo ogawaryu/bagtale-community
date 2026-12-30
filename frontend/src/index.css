@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+/*
+ * The display font is Fredoka (rounded, a 2D game's letters without the pixels), under two names
+ * kept in `--font-pixel` / `--font-pixel-body`. Each scales it to the sizes first written for the
+ * pixel fonts: "Display" (headings, buttons, labels; Fredoka 600 as regular) to Press Start 2P's,
+ * "Display Body" (dialog boxes; Fredoka 500 as regular) to VT323's.
+ */
+@font-face {
+    font-family: "Display";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("@fontsource/fredoka/files/fredoka-latin-600-normal.woff2") format("woff2");
+    size-adjust: 135%;
+}
+@font-face {
+    font-family: "Display";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("@fontsource/fredoka/files/fredoka-latin-700-normal.woff2") format("woff2");
+    size-adjust: 135%;
+}
+@font-face {
+    font-family: "Display Body";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("@fontsource/fredoka/files/fredoka-latin-500-normal.woff2") format("woff2");
+    size-adjust: 85%;
+}
+@font-face {
+    font-family: "Display Body";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("@fontsource/fredoka/files/fredoka-latin-700-normal.woff2") format("woff2");
+    size-adjust: 85%;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The brand palette */
+@theme {
+    --color-piper-petroleum: #354F53;
+    --color-piper-slate: #517278;
+    --color-piper-amber: #D18A10;
+    --color-piper-gold: #E8B830;
+    --color-piper-mint: #72CFC0;
+    --color-piper-ivory: #F3F1E9;
+
+    --font-piper: "Inter", sans-serif;
+    /* Retro 2D screens, like the report: a chunky face for headings, a readable one for text. */
+    --font-pixel: "Display", monospace;
+    --font-pixel-body: "Display Body", monospace;
+}
+
+@theme inline {
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-highlight: var(--highlight);
+}
+
+/* Light theme */
+:root {
+    --background: #F3F1E9;
+    --foreground: #354F53;
+    --surface: #FFFFFF;
+    --surface-muted: #E3E9E6;
+    --border: #B8C9C7;
+
+    --primary: #354F53;
+    --primary-foreground: #FFFFFF;
+    --secondary: #517278;
+    --secondary-foreground: #FFFFFF;
+    --accent: #D18A10;
+    --accent-foreground: #FFFFFF;
+    --highlight: #72CFC0;
+
+    --muted-foreground: #517278;
+    --destructive: #B42318;
+    --ring: #72CFC0;
+    --chart-1: #354F53;
+    --chart-2: #517278;
+    --chart-3: #72CFC0;
+    --chart-4: #D18A10;
+    --chart-5: #B8C9C7;
+    --radius: 0.625rem;
+}
+
+/* shadcn tokens derived from the palette; repeated on .dark so var() resolves against its values */
+:root,
+.dark {
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
+    --muted: var(--surface-muted);
+    --input: var(--border);
+    --sidebar: var(--surface-muted);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+}
+
+/* Dark theme — inspired by the 2D game */
+.dark {
+    --background: #243B3F;
+    --foreground: #F3F1E9;
+    --surface: #354F53;
+    --surface-muted: #405E63;
+    --border: #517278;
+
+    --primary: #72CFC0;
+    --primary-foreground: #243B3F;
+    --secondary: #517278;
+    --secondary-foreground: #F3F1E9;
+    --accent: #D18A10;
+    --accent-foreground: #243B3F;
+    --highlight: #72CFC0;
+
+    --muted-foreground: #B8C9C7;
+    --destructive: #F97066;
+    --ring: #72CFC0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  /*
+   * Thin, light grey scrollbars on a clear track, discreet everywhere (kanban columns, dialogs, chat).
+   * Chrome and Safari take the ::-webkit-scrollbar rules (no arrows); Chrome ignores them once
+   * `scrollbar-width` is set, so that one is only for Firefox.
+   */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklch, var(--muted-foreground) 30%, transparent) transparent;
+      }
+    }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--muted-foreground) 30%, transparent);
+    }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+    }
+  body {
+    @apply bg-background text-foreground antialiased;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+/* The home's "Nova história" call to action: a gentle bob to draw the eye. */
+@keyframes cta-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
+/* The player's place banner sliding in as each stop arrives. */
+@keyframes place-in {
+  from { opacity: 0; translate: 0 -6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+

@@ -1,0 +1,18 @@
+{
+  "input": {
+    "trip": {
+      "destination": "Lisboa e arredores, Portugal",
+      "highlight": "explorar a cidade a pé e subir até Sintra",
+      "special": "as ladeiras, a comida e os mirantes"
+    },
+    "title": "A chegada",
+    "place": "Lisboa, Portugal",
+    "answers": {
+      "experience": "cheguei de noite depois de um voo atrasado e comi uma bifana quente",
+      "special": "as ladeiras iluminadas do Bairro Alto"
+    }
+  },
+  "output": {
+    "text": "Três horas de atraso e cheguei a Lisboa já de noite. A recompensa foi uma bifana quente no Bairro Alto, entre ladeiras iluminadas."
+  }
+}

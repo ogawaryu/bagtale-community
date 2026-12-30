@@ -1,0 +1,10 @@
+{
+  "input": {
+    "answers": {
+      "destination": "Recife",
+      "highlight": "Marco Zero e uma roda de frevo",
+      "special": "a mistura de culturas"
+    }
+  },
+  "output": { "title": "Recife entre o frevo e o Marco Zero" }
+}

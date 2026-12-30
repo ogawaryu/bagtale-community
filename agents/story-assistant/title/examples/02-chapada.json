@@ -1,0 +1,10 @@
+{
+  "input": {
+    "answers": {
+      "destination": "Chapada Diamantina",
+      "highlight": "trilha de três dias até a Cachoeira da Fumaça",
+      "special": ""
+    }
+  },
+  "output": { "title": "Três dias até a Cachoeira da Fumaça" }
+}

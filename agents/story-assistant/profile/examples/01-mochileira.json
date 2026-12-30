@@ -1,0 +1,13 @@
+{
+  "input": {
+    "name": "Ana",
+    "stories": [
+      { "title": "Três dias até a Cachoeira da Fumaça", "destination": "Chapada Diamantina", "highlight": "trilha de três dias", "special": "dormir em gruta" },
+      { "title": "Salvador ao som dos tambores", "destination": "Salvador, Bahia", "highlight": "Pelourinho", "special": "a música na rua" }
+    ]
+  },
+  "output": {
+    "title": "As trilhas de Ana",
+    "bio": "Mochila nas costas, gosto de trilhas longas e de cidades com música na rua. Da Chapada Diamantina ao Pelourinho, conto aqui o que vivi em cada parada."
+  }
+}

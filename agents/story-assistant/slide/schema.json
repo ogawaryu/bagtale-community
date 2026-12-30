@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "reasoning": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required": [
+    "text",
+    "reasoning",
+    "confidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "label": "Título: Bonito (MS)",
+    "step": "title",
+    "input": { "answers": { "destination": "Bonito, Mato Grosso do Sul", "highlight": "flutuar no rio de água cristalina", "special": "ver os peixes de perto como num aquário" } }
+  },
+  {
+    "label": "Título: Lençóis Maranhenses",
+    "step": "title",
+    "input": { "answers": { "destination": "Lençóis Maranhenses", "highlight": "nadar nas lagoas entre as dunas", "special": "o silêncio no fim da tarde" } }
+  },
+  {
+    "label": "Slide: chegada em Paraty",
+    "step": "slide",
+    "input": {
+      "title": "Chegada em Paraty",
+      "place": "Centro Histórico de Paraty",
+      "answers": { "experience": "andei pelas ruas de pedra no fim da tarde", "special": "as casas coloridas e o mar entrando na rua na maré alta" },
+      "trip": { "destination": "Paraty, Rio de Janeiro", "highlight": "o centro histórico e as ilhas", "special": "a mistura de mar e história" }
+    }
+  },
+  {
+    "label": "Slide: trilha sem lugar",
+    "step": "slide",
+    "input": {
+      "title": "Subida do Pico",
+      "answers": { "experience": "acordei às 3h para ver o nascer do sol lá em cima", "special": "" }
+    }
+  },
+  {
+    "label": "Página: dois destinos",
+    "step": "profile",
+    "input": {
+      "name": "Bruno",
+      "stories": [
+        { "title": "Bonito de água cristalina", "destination": "Bonito, MS", "highlight": "flutuação", "special": "peixes de perto" },
+        { "title": "Gramado no inverno", "destination": "Gramado, RS", "highlight": "chocolate quente", "special": "o frio da serra" }
+      ]
+    }
+  }
+]

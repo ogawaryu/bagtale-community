@@ -1,0 +1,10 @@
+{
+  "input": {
+    "answers": {
+      "destination": "Salvador, Bahia",
+      "highlight": "andar pelo Pelourinho e ver o pôr do sol no Farol da Barra",
+      "special": "a música na rua e o cheiro de acarajé em todo canto"
+    }
+  },
+  "output": { "title": "Salvador ao som dos tambores" }
+}

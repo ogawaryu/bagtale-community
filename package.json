@@ -1,0 +1,13 @@
+{
+  "name": "bagtale",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend",
+    "dev": "cargo run --quiet --manifest-path scripts/Cargo.toml --bin dev",
+    "covers": "cargo run --quiet --manifest-path scripts/Cargo.toml --bin covers"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}
